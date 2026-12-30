@@ -1,1 +1,1015 @@
-placeholder
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التسلسل الهيكلي لتقنيات الذكاء الاصطناعي — فريق Shark Tanks</title>
+<meta name="description" content="مشروع مادة البرمجة: التسلسل الهيكلي لتقنيات الذكاء الاصطناعي (AI, ML, DL, GenAI) ودور المبرمج في القواعد الصريحة مقابل تدريب نموذج تعلم آلي.">
+<meta name="author" content="فريق Shark Tanks — مدرسة الشهيد رامي هلال المتميزة لغات">
+<meta name="theme-color" content="#101528">
+<style>
+/* ============================================================
+   Shark Tanks — التسلسل الهيكلي لتقنيات الذكاء الاصطناعي
+   ورقة أنماط واحدة لكل صفحات الموقع. لا خطوط خارجية ولا صور بعيدة.
+   ============================================================ */
+
+:root{
+  --ink:#101528;
+  --ink-2:#1C2440;
+  --muted:#5B6478;
+  --muted-2:#7C869C;
+  --line:#E2E6F0;
+  --line-2:#EDF0F7;
+  --bg:#F5F6FB;
+  --card:#FFFFFF;
+
+  --ai:#2F4BD8;
+  --ai-soft:#EEF1FE;
+  --ml:#0E9488;
+  --ml-soft:#E9F7F5;
+  --dl:#7C3AED;
+  --dl-soft:#F3EDFE;
+  --gen:#B45309;
+  --gen-soft:#FDF3E6;
+
+  --accent:var(--ai);
+  --accent-soft:var(--ai-soft);
+
+  --radius:18px;
+  --radius-sm:12px;
+  --shadow:0 1px 2px rgba(16,21,40,.04), 0 8px 24px -12px rgba(16,21,40,.14);
+  --shadow-lg:0 2px 4px rgba(16,21,40,.05), 0 24px 48px -24px rgba(16,21,40,.25);
+  --maxw:1140px;
+  --font: system-ui, -apple-system, "Segoe UI", "Noto Sans Arabic", "Noto Kufi Arabic", Tahoma, Arial, sans-serif;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+
+html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font);
+  font-size:17px;
+  line-height:1.95;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+img,svg{max-width:100%}
+a{color:var(--accent); text-decoration:none}
+a:hover{text-decoration:underline; text-underline-offset:4px}
+p{margin:0 0 1.05em}
+h1,h2,h3,h4{line-height:1.45; margin:0; font-weight:800; letter-spacing:-.2px}
+ul,ol{margin:0 0 1.1em; padding-inline-start:1.35em}
+li{margin-bottom:.45em}
+strong{font-weight:700; color:var(--ink-2)}
+em{font-style:normal; background:linear-gradient(transparent 62%, var(--accent-soft) 62%); padding:0 2px; font-weight:600}
+
+/* أرقام ومصطلحات لاتينية داخل نص عربي */
+.lat{direction:ltr; unicode-bidi:isolate; font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; font-size:.9em; background:#F2F4FA; border:1px solid var(--line); border-radius:6px; padding:1px 6px; color:var(--ink-2); white-space:nowrap}
+.en{direction:ltr; unicode-bidi:isolate; display:inline-block}
+
+.container{max-width:var(--maxw); margin:0 auto; padding:0 22px}
+.wrap{max-width:860px}
+
+/* ===================== الترويسة ===================== */
+.site-header{
+  position:sticky; top:0; z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:saturate(1.4) blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex; align-items:center; gap:18px; min-height:70px}
+.brand{display:flex; align-items:center; gap:11px; color:inherit; text-decoration:none; flex-shrink:0}
+.brand:hover{text-decoration:none}
+.brand__mark{width:40px; height:40px; flex:0 0 40px; border-radius:12px; background:linear-gradient(145deg,#2F4BD8,#7C3AED); display:grid; place-items:center; box-shadow:0 6px 16px -8px rgba(47,75,216,.8)}
+.brand__text{display:flex; flex-direction:column; line-height:1.25}
+.brand__name{font-weight:800; font-size:16px; letter-spacing:.2px}
+.brand__sub{font-size:11.5px; color:var(--muted-2); font-weight:600}
+
+.nav{margin-inline-start:auto; display:flex; align-items:center; gap:4px}
+.nav a{
+  display:inline-block; padding:9px 13px; border-radius:999px;
+  font-size:14.5px; font-weight:700; color:var(--muted); text-decoration:none;
+  transition:background .18s, color .18s;
+}
+.nav a:hover{background:var(--line-2); color:var(--ink)}
+.nav a[aria-current="page"]{background:var(--accent); color:#fff; box-shadow:0 6px 16px -10px rgba(16,21,40,.9)}
+.nav-toggle{display:none; margin-inline-start:auto; width:42px; height:42px; border:1px solid var(--line); background:#fff; border-radius:12px; cursor:pointer; align-items:center; justify-content:center; color:var(--ink)}
+.nav-toggle span{display:block; width:18px; height:2px; background:currentColor; position:relative; border-radius:2px}
+.nav-toggle span::before,.nav-toggle span::after{content:""; position:absolute; left:0; width:18px; height:2px; background:currentColor; border-radius:2px}
+.nav-toggle span::before{top:-6px}
+.nav-toggle span::after{top:6px}
+
+/* شريط التسلسل الهيكلي */
+.spine{background:#fff; border-bottom:1px solid var(--line)}
+.spine-inner{display:flex; align-items:center; gap:8px; padding:10px 0; overflow-x:auto; scrollbar-width:none}
+.spine-inner::-webkit-scrollbar{display:none}
+.spine__label{font-size:12px; font-weight:800; color:var(--muted-2); letter-spacing:.3px; white-space:nowrap; margin-inline-end:4px}
+.chip{
+  display:inline-flex; align-items:center; gap:7px; white-space:nowrap;
+  padding:5px 12px; border-radius:999px; font-size:13px; font-weight:700;
+  background:#F7F8FC; color:var(--muted); border:1px solid var(--line); text-decoration:none;
+}
+.chip:hover{text-decoration:none; border-color:#CFD6E6; color:var(--ink)}
+.chip i{width:8px; height:8px; border-radius:50%; background:currentColor; opacity:.55; font-style:normal}
+.chip--ai{color:var(--ai)}
+.chip--ml{color:var(--ml)}
+.chip--dl{color:var(--dl)}
+.chip--gen{color:var(--gen)}
+.chip.is-active{background:var(--accent); border-color:transparent; color:#fff; box-shadow:0 6px 14px -10px rgba(16,21,40,.9)}
+.chip.is-active i{opacity:1; background:#fff}
+.spine__arrow{flex:0 0 auto; color:#B9C0D2; display:inline-flex}
+
+/* ===================== الغلاف ===================== */
+.hero{
+  position:relative; overflow:hidden;
+  background:
+    radial-gradient(900px 420px at 100% -10%, var(--accent-soft) 0%, rgba(255,255,255,0) 62%),
+    linear-gradient(180deg,#FFFFFF 0%, #FAFBFF 100%);
+  border-bottom:1px solid var(--line);
+}
+.hero::after{
+  content:""; position:absolute; inset-inline-start:-140px; top:-120px; width:340px; height:340px; border-radius:50%;
+  background:radial-gradient(circle, rgba(124,58,237,.10), rgba(124,58,237,0) 68%);
+  pointer-events:none;
+}
+.hero-inner{position:relative; padding:54px 22px 50px; display:grid; grid-template-columns:1.35fr .9fr; gap:44px; align-items:center}
+.hero__eyebrow{display:inline-flex; align-items:center; gap:8px; font-size:12.5px; font-weight:800; letter-spacing:.4px; color:var(--accent); background:var(--accent-soft); padding:6px 13px; border-radius:999px; margin-bottom:18px}
+.hero__eyebrow b{font-weight:800}
+.hero h1{font-size:clamp(27px,3.5vw,44px); font-weight:800; line-height:1.35; letter-spacing:-.4px; margin-bottom:16px}
+.hero h1 .hl{background:linear-gradient(180deg,transparent 66%, var(--accent-soft) 66%); padding:0 3px}
+.hero__lead{font-size:17.5px; color:var(--muted); max-width:56ch; margin-bottom:24px}
+.hero__meta{display:flex; flex-wrap:wrap; gap:9px}
+.meta-chip{display:inline-flex; align-items:center; gap:8px; background:#fff; border:1px solid var(--line); border-radius:999px; padding:7px 14px; font-size:13.5px; font-weight:700; color:var(--ink-2); box-shadow:var(--shadow)}
+.meta-chip svg{flex:0 0 auto; color:var(--accent)}
+.hero__art{display:grid; place-items:center}
+.hero__art svg{width:100%; height:auto; filter:drop-shadow(0 18px 30px rgba(16,21,40,.10))}
+
+/* صفحة السؤال: الغلاف المختصر */
+.qhero{padding:44px 0 40px}
+.qhero__grid{display:grid; grid-template-columns:1fr; gap:26px}
+.qhero h1{font-size:clamp(24px,2.9vw,36px); margin-bottom:18px; line-height:1.4}
+.qhero__student{display:inline-flex; align-items:center; gap:10px; background:#fff; border:1px solid var(--line); border-radius:999px; padding:7px 8px 7px 16px; font-weight:800; font-size:14.5px; box-shadow:var(--shadow)}
+.qhero__student .av{width:30px; height:30px; border-radius:50%; background:linear-gradient(145deg,var(--accent),#7C3AED); color:#fff; display:grid; place-items:center; font-size:12.5px; font-weight:800}
+.qhero__student small{font-weight:700; color:var(--muted); font-size:12.5px}
+
+/* صندوق السؤال */
+.qbox{
+  position:relative; background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+  padding:24px 26px 24px 26px; box-shadow:var(--shadow);
+  border-inline-start:5px solid var(--accent);
+}
+.qbox__label{display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:800; color:var(--accent); letter-spacing:.3px; margin-bottom:9px}
+.qbox p{margin:0; font-size:17.5px; font-weight:600; color:var(--ink-2); line-height:1.8}
+
+/* ===================== الأقسام ===================== */
+.section{padding:52px 0}
+.section--tight{padding:34px 0}
+.section-head{margin-bottom:26px; max-width:78ch}
+.section-head .kicker{display:inline-block; font-size:12.5px; font-weight:800; letter-spacing:.5px; color:var(--accent); margin-bottom:9px}
+.section-head h2{font-size:clamp(21px,2.4vw,29px); display:flex; align-items:center; gap:12px}
+.section-head h2 .num{
+  flex:0 0 auto; width:34px; height:34px; border-radius:10px; background:var(--accent-soft); color:var(--accent);
+  display:grid; place-items:center; font-size:15px; font-weight:800;
+}
+.section-head p{margin:12px 0 0; color:var(--muted)}
+.section--alt{background:#fff; border-block:1px solid var(--line)}
+
+/* ===================== البطاقات ===================== */
+.grid{display:grid; gap:18px}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+
+.card{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  padding:22px; box-shadow:var(--shadow); position:relative; overflow:hidden;
+}
+.card h3{font-size:17px; margin-bottom:8px; display:flex; align-items:center; gap:9px}
+.card p{font-size:15.5px; color:var(--muted); margin-bottom:0; line-height:1.85}
+.card p + p{margin-top:.7em}
+.card__tag{font-size:11.5px; font-weight:800; letter-spacing:.4px; padding:3px 9px; border-radius:999px; background:var(--accent-soft); color:var(--accent); display:inline-block; margin-bottom:12px}
+.card--link{transition:transform .2s, box-shadow .2s, border-color .2s; display:block; color:inherit; text-decoration:none}
+.card--link:hover{transform:translateY(-3px); box-shadow:var(--shadow-lg); border-color:#D5DCEB; text-decoration:none}
+.card--link .more{display:inline-flex; align-items:center; gap:6px; margin-top:14px; font-size:13.5px; font-weight:800; color:var(--accent)}
+.card__icon{width:42px; height:42px; border-radius:12px; display:grid; place-items:center; background:var(--accent-soft); color:var(--accent); margin-bottom:14px}
+
+.card--ai{border-top:3px solid var(--ai)}
+.card--ai .card__tag,.card--ai .card__icon{background:var(--ai-soft); color:var(--ai)}
+.card--ml{border-top:3px solid var(--ml)}
+.card--ml .card__tag,.card--ml .card__icon{background:var(--ml-soft); color:var(--ml)}
+.card--dl{border-top:3px solid var(--dl)}
+.card--dl .card__tag,.card--dl .card__icon{background:var(--dl-soft); color:var(--dl)}
+.card--cmp{border-top:3px solid #2A3352}
+.card--cmp .card__tag,.card--cmp .card__icon{background:#EDEFF6; color:#2A3352}
+.card--gen{border-top:3px solid var(--gen)}
+.card--gen .card__tag,.card--gen .card__icon{background:var(--gen-soft); color:var(--gen)}
+
+/* تنبيهات */
+.callout{
+  border-radius:var(--radius-sm); padding:18px 20px; margin:22px 0;
+  background:#fff; border:1px solid var(--line); border-inline-start:4px solid var(--accent);
+  box-shadow:var(--shadow);
+}
+.callout h4{font-size:15px; margin-bottom:6px; display:flex; align-items:center; gap:8px; color:var(--ink)}
+.callout p{font-size:15.5px; color:var(--muted); margin:0}
+.callout p + p{margin-top:.6em}
+.callout--warn{border-inline-start-color:#D97706; background:#FFFCF6}
+.callout--ok{border-inline-start-color:#0E9488; background:#F6FCFB}
+.callout--key{border-inline-start-color:var(--dl); background:#FCFAFF}
+
+/* قوائم مميزة */
+.checklist{list-style:none; padding:0; margin:0}
+.checklist li{position:relative; padding-inline-start:30px; margin-bottom:.65em; font-size:15.5px; color:var(--ink-2)}
+.checklist li::before{
+  content:""; position:absolute; inset-inline-start:0; top:.62em; width:16px; height:16px; border-radius:50%;
+  background:var(--accent-soft); border:1px solid #D5DCEB;
+}
+.checklist li::after{
+  content:""; position:absolute; inset-inline-start:4.5px; top:.92em; width:7px; height:4px;
+  border-inline-start:2px solid var(--accent); border-bottom:2px solid var(--accent); transform:rotate(-45deg);
+}
+.steps{list-style:none; padding:0; margin:0; counter-reset:st; list-style-type:none}
+.steps li{
+  position:relative; padding-inline-start:46px; margin-bottom:1em; counter-increment:st;
+  font-size:15.5px; color:var(--ink-2);
+}
+.steps li::before{
+  content:counter(st); position:absolute; inset-inline-start:0; top:0;
+  width:30px; height:30px; border-radius:10px; background:var(--accent); color:#fff;
+  display:grid; place-items:center; font-size:14px; font-weight:800;
+}
+.steps li b{display:block; color:var(--ink); font-size:15.5px; margin-bottom:2px}
+
+/* أرقام كبيرة (بدون إحصاءات مختلقة) */
+.point{display:flex; gap:14px; align-items:flex-start}
+.point__ic{flex:0 0 40px; width:40px; height:40px; border-radius:11px; background:var(--accent-soft); color:var(--accent); display:grid; place-items:center}
+.point h4{font-size:15.5px; margin-bottom:4px}
+.point p{font-size:15px; color:var(--muted); margin:0}
+
+/* ===================== الأشكال ===================== */
+.figure{
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+  padding:22px; margin:26px 0; box-shadow:var(--shadow);
+}
+.figure__head{display:flex; align-items:center; justify-content:space-between; gap:14px; margin-bottom:16px; flex-wrap:wrap}
+.figure__title{font-size:15px; font-weight:800; color:var(--ink); display:flex; align-items:center; gap:9px}
+.figure__title .fig-n{font-size:11.5px; font-weight:800; color:var(--accent); background:var(--accent-soft); padding:3px 9px; border-radius:999px}
+.figure__note{font-size:12.5px; color:var(--muted-2); font-weight:600}
+.figure svg{display:block; width:100%; height:auto}
+.figure figcaption{font-size:13.5px; color:var(--muted); margin-top:14px; padding-top:13px; border-top:1px dashed var(--line); line-height:1.8}
+
+/* نص داخل SVG */
+.svg-ar{font-family:var(--font); direction:rtl}
+.svg-lat{font-family:ui-monospace,Menlo,Consolas,monospace; direction:ltr}
+
+/* ===================== الجداول ===================== */
+.table-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:var(--radius); background:#fff; box-shadow:var(--shadow)}
+table{border-collapse:collapse; width:100%; min-width:640px; font-size:15px}
+caption{caption-side:top; text-align:start; padding:16px 20px 0; font-size:13.5px; color:var(--muted); font-weight:600}
+th,td{padding:15px 18px; text-align:start; vertical-align:top; border-bottom:1px solid var(--line-2); line-height:1.75}
+thead th{
+  background:#F8F9FD; font-size:13.5px; font-weight:800; color:var(--ink); border-bottom:1px solid var(--line);
+  position:sticky; top:0;
+}
+tbody th{font-weight:800; color:var(--ink); background:#FCFCFE; font-size:14.5px; width:22%}
+tbody tr:last-child td, tbody tr:last-child th{border-bottom:none}
+tbody tr:hover td{background:#FBFCFE}
+td ul{margin:0; padding-inline-start:1.1em; font-size:14.5px}
+td li{margin-bottom:.3em}
+.cell-ai{color:var(--ai); font-weight:700}
+.cell-ml{color:var(--ml); font-weight:700}
+.tag{display:inline-block; white-space:nowrap; font-size:11.5px; font-weight:800; padding:2px 8px; border-radius:6px; background:var(--line-2); color:var(--muted)}
+.tag--ai{background:var(--ai-soft); color:var(--ai)}
+.tag--ml{background:var(--ml-soft); color:var(--ml)}
+.tag--dl{background:var(--dl-soft); color:var(--dl)}
+.tag--gen{background:var(--gen-soft); color:var(--gen)}
+
+/* ===================== أدوات تفاعلية ===================== */
+.tool{
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+  padding:24px; margin:26px 0; box-shadow:var(--shadow);
+}
+.tool__head{display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:16px}
+.tool__head h3{font-size:17px}
+.tool__head p{font-size:14px; color:var(--muted); margin:4px 0 0}
+.tool label{display:block; font-size:13.5px; font-weight:800; color:var(--ink-2); margin-bottom:7px}
+textarea,input[type=text]{
+  width:100%; font-family:var(--font); font-size:15px; line-height:1.8; color:var(--ink);
+  background:#FBFCFE; border:1px solid var(--line); border-radius:var(--radius-sm); padding:13px 15px;
+  resize:vertical; direction:rtl;
+}
+textarea:focus,input[type=text]:focus{outline:none; border-color:var(--accent); background:#fff; box-shadow:0 0 0 3px var(--accent-soft)}
+.btn{
+  display:inline-flex; align-items:center; gap:8px; border:none; cursor:pointer;
+  background:var(--accent); color:#fff; font-family:var(--font); font-size:14.5px; font-weight:800;
+  padding:11px 20px; border-radius:11px; transition:transform .15s, box-shadow .15s, filter .15s;
+  box-shadow:0 10px 20px -12px rgba(16,21,40,.9);
+}
+.btn:hover{filter:brightness(1.06); transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn--ghost{background:#fff; color:var(--ink-2); border:1px solid var(--line); box-shadow:none}
+.btn--ghost:hover{background:#F7F8FC; filter:none}
+.btn-row{display:flex; flex-wrap:wrap; gap:9px; margin-top:14px; align-items:center}
+.samples{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px}
+.sample{font-size:12.5px; font-weight:700; padding:7px 12px; border-radius:999px; border:1px solid var(--line); background:#fff; color:var(--muted); cursor:pointer; font-family:var(--font)}
+.sample:hover{border-color:var(--accent); color:var(--accent)}
+.sample.is-on{background:var(--accent-soft); border-color:var(--accent); color:var(--accent)}
+
+.result{margin-top:18px; border-top:1px dashed var(--line); padding-top:18px}
+.result__verdict{display:inline-flex; align-items:center; gap:9px; font-weight:800; font-size:15px; padding:8px 16px; border-radius:999px; margin-bottom:14px}
+.result__verdict.spam{background:#FEF2F2; color:#B91C1C; border:1px solid #FBD5D5}
+.result__verdict.ok{background:#F0FDF4; color:#15803D; border:1px solid #CFEFD9}
+.rulelist{list-style:none; padding:0; margin:0; font-size:14.5px}
+.rulelist li{display:flex; justify-content:space-between; gap:14px; padding:9px 0; border-bottom:1px solid var(--line-2); color:var(--muted)}
+.rulelist li:last-child{border-bottom:none}
+.rulelist .hit{color:var(--ink); font-weight:700}
+.rulelist .pts{font-weight:800; color:var(--accent); font-variant-numeric:tabular-nums}
+.rulelist li.miss .pts{color:#B9C0D2}
+
+.slider-row{display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:8px}
+input[type=range]{-webkit-appearance:none; appearance:none; height:6px; border-radius:99px; background:var(--line); width:220px; max-width:100%; accent-color:var(--accent)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; width:20px; height:20px; border-radius:50%; background:var(--accent); border:3px solid #fff; box-shadow:0 2px 8px rgba(16,21,40,.3); cursor:pointer}
+.slider-val{font-weight:800; color:var(--accent); font-size:15px; min-width:2ch; text-align:center}
+
+.checks{list-style:none; padding:0; margin:0}
+.checks li{border:1px solid var(--line); border-radius:12px; margin-bottom:9px; background:#FCFCFE; transition:background .15s, border-color .15s}
+.checks li:has(input:checked){background:#F4FBF9; border-color:#BFE6DE}
+.checks li:hover{border-color:#D5DCEB}
+.checks label{display:flex; gap:12px; align-items:flex-start; padding:13px 15px; cursor:pointer; margin:0; font-weight:600; font-size:15px; color:var(--ink-2); line-height:1.7}
+.checks input{width:18px; height:18px; flex:0 0 18px; margin-top:.42em; accent-color:var(--accent); cursor:pointer}
+.checks input:checked + span{color:var(--muted); text-decoration:line-through; text-decoration-color:#C9D0E0}
+.progress{height:6px; border-radius:99px; background:var(--line); overflow:hidden; margin:14px 0 0}
+.progress i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--accent),#7C3AED); border-radius:99px; transition:width .3s}
+
+/* ===================== شريط انتقالي بين الصفحات ===================== */
+.pager{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:8px}
+.pager a{
+  display:flex; flex-direction:column; gap:5px; padding:20px 22px; border-radius:var(--radius);
+  background:#fff; border:1px solid var(--line); text-decoration:none; color:inherit;
+  transition:transform .18s, box-shadow .18s, border-color .18s;
+}
+.pager a:hover{transform:translateY(-2px); box-shadow:var(--shadow-lg); border-color:#D5DCEB; text-decoration:none}
+.pager small{font-size:12px; font-weight:800; color:var(--muted-2); letter-spacing:.3px}
+.pager strong{font-size:15.5px; color:var(--ink); display:flex; align-items:center; gap:8px}
+.pager .arrow{color:var(--accent); font-weight:800}
+.pager a.next{text-align:end; align-items:flex-end}
+
+/* ===================== التذييل ===================== */
+.site-footer{background:var(--ink); color:#C6CDE0; margin-top:60px; padding:44px 0 26px}
+.footer-grid{display:grid; grid-template-columns:1.5fr 1fr 1fr; gap:32px}
+.site-footer h4{color:#fff; font-size:14px; margin-bottom:12px; letter-spacing:.2px}
+.site-footer p{font-size:13.5px; line-height:1.9; margin:0 0 6px; color:#A9B2C9}
+.site-footer a{color:#C6CDE0; text-decoration:none}
+.site-footer a:hover{color:#fff; text-decoration:underline}
+.footer-brand{display:flex; align-items:center; gap:11px; margin-bottom:12px}
+.footer-brand .brand__mark{box-shadow:none}
+.footer-brand strong{color:#fff; font-size:16px; font-weight:800; display:block; line-height:1.3}
+.footer-brand span{font-size:12px; color:#8E99B4}
+.footer-list{list-style:none; padding:0; margin:0; font-size:13.5px}
+.footer-list li{margin-bottom:7px; display:flex; gap:8px}
+.footer-list b{color:#fff; font-weight:700; min-width:74px; flex:0 0 auto}
+.footer-bottom{
+  margin-top:30px; padding-top:18px; border-top:1px solid rgba(255,255,255,.10);
+  display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; font-size:12.5px; color:#8E99B4;
+}
+.footer-nav{display:flex; gap:14px; flex-wrap:wrap; font-size:12.5px}
+
+/* ===================== حركة الظهور ===================== */
+.reveal{opacity:0; transform:translateY(14px); transition:opacity .5s ease, transform .5s ease}
+.reveal.in{opacity:1; transform:none}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1; transform:none; transition:none}
+  *{animation:none !important}
+}
+
+/* ===================== الاستجابة ===================== */
+@media (max-width:980px){
+  .hero-inner{grid-template-columns:1fr; gap:30px; padding:40px 0}
+  .hero__art{max-width:440px; margin:0 auto; order:-1}
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .header-inner{min-height:62px}
+  .nav{
+    display:none; position:absolute; top:100%; inset-inline:0; background:#fff; border-bottom:1px solid var(--line);
+    flex-direction:column; align-items:stretch; gap:2px; padding:10px 14px 16px; box-shadow:var(--shadow-lg);
+  }
+  .nav.open{display:flex}
+  .nav a{padding:12px 14px; border-radius:10px; font-size:15px}
+  .nav-toggle{display:inline-flex}
+  .brand__sub{display:none}
+  .grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
+  .spine-inner{flex-wrap:wrap; gap:6px}
+  .spine__label{display:none}
+  .chip{font-size:12px; padding:4px 10px}
+  .spine__arrow{display:none}
+  .pager{grid-template-columns:1fr}
+  .pager a.next{text-align:start; align-items:flex-start}
+  .section{padding:38px 0}
+  .figure,.tool,.qbox{padding:18px}
+  .footer-grid{grid-template-columns:1fr; gap:24px}
+  .hero h1{font-size:26px}
+  .qhero{padding:30px 0 26px}
+  table{font-size:14px}
+  th,td{padding:12px 13px}
+}
+
+/* ===================== الطباعة ===================== */
+@media print{
+  body{background:#fff; font-size:11.5pt; color:#000}
+  .site-header,.spine,.nav-toggle,.pager,.tool .btn-row,.samples,.progress{display:none !important}
+  .hero,.section--alt{background:#fff !important}
+  .card,.figure,.tool,.qbox,.table-wrap{box-shadow:none; break-inside:avoid}
+  .site-footer{background:#fff; color:#333; border-top:1px solid #ccc}
+  .site-footer h4,.footer-brand strong,.footer-list b{color:#000}
+  .site-footer p,.site-footer a,.footer-bottom,.footer-brand span{color:#333}
+  a{color:#000; text-decoration:none}
+  .section{padding:14px 0}
+}
+
+/* ===================== كتلة كود ===================== */
+.codeblock{
+  background:#0F1425; color:#E6EAF5; border-radius:var(--radius); padding:22px 24px;
+  overflow-x:auto; margin:22px 0; box-shadow:var(--shadow);
+  direction:rtl; text-align:right;
+  font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Courier New",monospace;
+  font-size:14px; line-height:2.1; white-space:pre; tab-size:2;
+}
+.codeblock code{font-family:inherit; color:inherit; background:none; border:none; padding:0; font-size:inherit}
+@media (max-width:760px){ .codeblock{font-size:12.5px; padding:16px 16px; line-height:2} }
+.skip{
+  position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0);
+  clip-path:inset(50%); white-space:nowrap; border:0; padding:0;
+}
+.skip:focus{
+  position:fixed; inset-block-start:10px; inset-inline-start:14px; width:auto; height:auto;
+  clip:auto; clip-path:none; background:#fff; color:var(--ink); padding:10px 16px;
+  border-radius:10px; z-index:200; box-shadow:var(--shadow-lg); font-weight:800; font-size:14px;
+}
+
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232F4BD8'/%3E%3Ccircle cx='12' cy='6' r='2' fill='%23fff'/%3E%3Ccircle cx='6' cy='18' r='2' fill='%23fff'/%3E%3Ccircle cx='18' cy='18' r='2' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body class="page-home" style="--accent:#2F4BD8;--accent-soft:#EEF1FE">
+<a href="#main" class="skip">انتقل إلى المحتوى</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand__mark"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.1"/><circle cx="5" cy="18" r="2.1"/><circle cx="19" cy="18" r="2.1"/><path d="M12 7.1 6.1 15.9M12 7.1l5.9 8.8M7.1 18h9.8"/></svg></span>
+      <span class="brand__text">
+        <span class="brand__name">Shark Tanks</span>
+        <span class="brand__sub">التسلسل الهيكلي لتقنيات الذكاء الاصطناعي</span>
+      </span>
+    </a>
+    <button class="nav-toggle" aria-label="فتح القائمة" aria-expanded="false" aria-controls="site-nav">
+      <span></span>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="التنقل بين صفحات الموقع">
+      <a href="index.html" aria-current="page">الرئيسية</a><a href="ai.html">الذكاء الاصطناعي</a><a href="ml.html">التعلم الآلي</a><a href="compare.html">المقارنة</a><a href="genai.html">الذكاء التوليدي</a>
+    </nav>
+  </div>
+</header>
+<div class="spine">
+  <div class="container spine-inner">
+    <span class="spine__label">التسلسل:</span>
+    <a class="chip chip--ai" href="ai.html"><i></i>الذكاء الاصطناعي <span class="en">AI</span></a><span class="spine__arrow"><svg width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M7 1.6 3.2 5 7 8.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><a class="chip chip--ml" href="ml.html"><i></i>التعلم الآلي <span class="en">ML</span></a><span class="spine__arrow"><svg width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M7 1.6 3.2 5 7 8.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><a class="chip chip--dl" href="ml.html#dl"><i></i>التعلم العميق <span class="en">DL</span></a><span class="spine__arrow"><svg width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M7 1.6 3.2 5 7 8.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><a class="chip chip--gen" href="genai.html"><i></i>التوليدي <span class="en">GenAI</span></a>
+  </div>
+</div>
+<main id="main">
+
+<section class="hero">
+  <div class="container hero-inner">
+    <div>
+      <span class="hero__eyebrow">مشروع مادة البرمجة — الصف الثاني الثانوي 2-B</span>
+      <h1>التسلسل الهيكلي لتقنيات <span class="hl">الذكاء الاصطناعي</span></h1>
+      <p class="hero__lead">
+        أربعة مستويات يبني بعضها بعضاً: الذكاء الاصطناعي، ثم التعلم الآلي، ثم التعلم العميق، ثم الذكاء
+        الاصطناعي التوليدي. وموقعنا يسير على هذا التسلسل صفحةً بعد صفحة، حتى ينتهي إلى سؤال واحد:
+        ماذا تغيّر فعلاً في عمل المبرمج؟
+      </p>
+      <div class="hero__meta">
+        <span class="meta-chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg> فريق Shark Tanks</span>
+        <span class="meta-chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> مادة البرمجة</span>
+        <span class="meta-chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> العام الدراسي 2026 - 2027</span>
+      </div>
+    </div>
+    <div class="hero__art"><svg viewBox="0 0 420 372" role="img" aria-label="سلّم مستويات الذكاء الاصطناعي: الذكاء الاصطناعي ثم التعلم الآلي ثم التعلم العميق ثم الذكاء التوليدي"><defs><linearGradient id="hg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2F4BD8"/><stop offset="1" stop-color="#7C3AED"/></linearGradient></defs><line x1="8" y1="30" x2="412" y2="30" stroke="#E9ECF6" stroke-width="1"/><line x1="8" y1="64" x2="412" y2="64" stroke="#E9ECF6" stroke-width="1"/><line x1="8" y1="98" x2="412" y2="98" stroke="#E9ECF6" stroke-width="1"/><line x1="8" y1="132" x2="412" y2="132" stroke="#E9ECF6" stroke-width="1"/><line x1="8" y1="166" x2="412" y2="166" stroke="#E9ECF6" stroke-width="1"/><line x1="8" y1="200" x2="412" y2="200" stroke="#E9ECF6" stroke-width="1"/><line x1="8" y1="234" x2="412" y2="234" stroke="#E9ECF6" stroke-width="1"/><line x1="8" y1="268" x2="412" y2="268" stroke="#E9ECF6" stroke-width="1"/><line x1="8" y1="302" x2="412" y2="302" stroke="#E9ECF6" stroke-width="1"/><line x1="8" y1="336" x2="412" y2="336" stroke="#E9ECF6" stroke-width="1"/><line x1="8" y1="370" x2="412" y2="370" stroke="#E9ECF6" stroke-width="1"/><rect x="198" y="20" width="206" height="50" rx="12" fill="#fff" stroke="#B45309" stroke-width="1.8"/><rect x="398" y="28" width="6" height="34" rx="3" fill="#B45309"/><text x="384" y="42" text-anchor="start" font-family="system-ui, -apple-system, Segoe UI, Noto Sans Arabic, Noto Kufi Arabic, Tahoma, sans-serif" font-size="12.5" font-weight="800" fill="#B45309" direction="rtl">الذكاء الاصطناعي التوليدي</text><text x="384" y="59" text-anchor="start" font-family="system-ui, -apple-system, Segoe UI, Noto Sans Arabic, Noto Kufi Arabic, Tahoma, sans-serif" font-size="10.5" font-weight="700" fill="#8E99B4">GenAI</text><rect x="146" y="90" width="258" height="50" rx="12" fill="#fff" stroke="#7C3AED" stroke-width="1.8"/><rect x="398" y="98" width="6" height="34" rx="3" fill="#7C3AED"/><text x="384" y="112" text-anchor="start" font-family="system-ui, -apple-system, Segoe UI, Noto Sans Arabic, Noto Kufi Arabic, Tahoma, sans-serif" font-size="12.5" font-weight="800" fill="#7C3AED" direction="rtl">التعلم العميق</text><text x="384" y="129" text-anchor="start" font-family="system-ui, -apple-system, Segoe UI, Noto Sans Arabic, Noto Kufi Arabic, Tahoma, sans-serif" font-size="10.5" font-weight="700" fill="#8E99B4">DL</text><rect x="94" y="160" width="310" height="50" rx="12" fill="#fff" stroke="#0E9488" stroke-width="1.8"/><rect x="398" y="168" width="6" height="34" rx="3" fill="#0E9488"/><text x="384" y="182" text-anchor="start" font-family="system-ui, -apple-system, Segoe UI, Noto Sans Arabic, Noto Kufi Arabic, Tahoma, sans-serif" font-size="12.5" font-weight="800" fill="#0E9488" direction="rtl">التعلم الآلي</text><text x="384" y="199" text-anchor="start" font-family="system-ui, -apple-system, Segoe UI, Noto Sans Arabic, Noto Kufi Arabic, Tahoma, sans-serif" font-size="10.5" font-weight="700" fill="#8E99B4">ML</text><rect x="42" y="230" width="362" height="50" rx="12" fill="#fff" stroke="#2F4BD8" stroke-width="1.8"/><rect x="398" y="238" width="6" height="34" rx="3" fill="#2F4BD8"/><text x="384" y="252" text-anchor="start" font-family="system-ui, -apple-system, Segoe UI, Noto Sans Arabic, Noto Kufi Arabic, Tahoma, sans-serif" font-size="12.5" font-weight="800" fill="#2F4BD8" direction="rtl">الذكاء الاصطناعي</text><text x="384" y="269" text-anchor="start" font-family="system-ui, -apple-system, Segoe UI, Noto Sans Arabic, Noto Kufi Arabic, Tahoma, sans-serif" font-size="10.5" font-weight="700" fill="#8E99B4">AI</text><path d="M18 292 L18 56" stroke="url(#hg)" stroke-width="3" stroke-linecap="round" fill="none" opacity=".6"/><path d="M18 42 L10 62 L26 62 Z" fill="#7C3AED" opacity=".75"/></svg></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="wrap reveal">
+      <div class="qbox">
+        <div class="qbox__label">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.2-3 4"/><path d="M12 17h.01"/></svg>
+          سؤال البحث الرئيس
+        </div>
+        <p>إلى أي مدى يختلف دور المبرمج في كتابة القواعد صراحةً (البرمجة التقليدية) عن دوره في تدريب
+        نموذج تعلم آلي عند حل المشكلة نفسها، مثل تصنيف رسائل البريد الإلكتروني المزعجة؟</p>
+      </div>
+      <p style="margin-top:22px;color:#5B6478">
+        اخترنا هذه الصورة من المشكلة لأنها واضحة ومألوفة: كلنا نعرف مجلد «البريد المزعج» في بريدنا.
+        وهي أيضاً مشكلة واحدة يمكن حلّها بطريقتين مختلفتين تماماً، وهذا ما يجعل المقارنة عادلة:
+        المشكلة ثابتة، والمتغيّر هو <strong>كيف</strong> يصل المبرمج إلى الحل، و<strong>ما الذي يعتمد عليه</strong> في عمله.
+      </p>
+      <div class="callout">
+        <h4>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg>
+          كيف قسّمنا السؤال؟
+        </h4>
+        <p>قسّمنا السؤال الرئيس إلى أربعة أسئلة فرعية، لكل سؤال صفحة وطالب: <strong>وضّح</strong> النهج التقليدي،
+        ثم <strong>اشرح</strong> نهج التعلم الآلي، ثم <strong>قارن</strong> بينهما، ثم <strong>قيّم</strong> وضع المبرمج
+        اليوم في عصر الذكاء التوليدي. الصفحات مرتبة بهذا الترتيب لأن كل صفحة تحتاج ما قبلها.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">المحور الأول</span>
+      <h2><span class="num">1</span> التسلسل الهيكلي: أربعة مستويات لا أربع تقنيات منفصلة</h2>
+      <p>الخطأ الشائع أن تُقرأ <span class="lat">AI</span> و<span class="lat">ML</span> و<span class="lat">DL</span>
+      و<span class="lat">GenAI</span> كأنها أربع تقنيات متجاورة. الحقيقة أنها طبقات متداخلة: كل مستوى أضيق من
+      الذي قبله، وكل واحد منها يفترض وجود ما قبله.</p>
+    </div>
+
+    <div class="grid grid-4" style="margin-bottom:26px">
+      <article class="card card--ai reveal">
+        <span class="card__tag">المستوى الأول</span>
+        <h3>الذكاء الاصطناعي <span class="en" style="font-size:12px;color:#7C869C">AI</span></h3>
+        <p>المجال الواسع: كل نظام نريد منه أن يؤدي مهمة نعدّها من قدرات الذكاء البشري، كالتعرّف على
+        الصور وفهم اللغة والتوصية والتصنيف. تحت هذه المظلة تدخل تقنيات كثيرة، منها ما هو قواعد مكتوبة،
+        ومنها ما يتعلم من البيانات.</p>
+      </article>
+      <article class="card card--ml reveal">
+        <span class="card__tag">المستوى الثاني</span>
+        <h3>التعلم الآلي <span class="en" style="font-size:12px;color:#7C869C">ML</span></h3>
+        <p>بدل أن نكتب القواعد بأنفسنا، نعطي الحاسب أمثلة كثيرة ونتركه يستخرج الأنماط منها. هو فرع من
+        الذكاء الاصطناعي، وفيه يتغيّر أهم شيء في عمل المبرمج: المدخل الأساسي يصبح <em>البيانات</em> لا القواعد.</p>
+      </article>
+      <article class="card card--dl reveal">
+        <span class="card__tag">المستوى الثالث</span>
+        <h3>التعلم العميق <span class="en" style="font-size:12px;color:#7C869C">DL</span></h3>
+        <p>فرع من التعلم الآلي يستخدم شبكات عصبية متعددة الطبقات. يتقن الأنماط المعقّدة كالصور والصوت
+        واللغة، لكنه يحتاج بيانات وحساباً أكبر، وقراراته أصعب في التفسير.</p>
+      </article>
+      <article class="card card--gen reveal">
+        <span class="card__tag">المستوى الرابع</span>
+        <h3>الذكاء التوليدي <span class="en" style="font-size:12px;color:#7C869C">GenAI</span></h3>
+        <p>يبني على الشبكات العميقة ليولّد محتوى جديداً: نصاً، صورة، صوتاً، أو كوداً. هو الأكثر حضوراً
+        اليوم، وهو الذي غيّر شكل عمل المبرمج فعلياً، ولهذا أفردنا له الصفحة الأخيرة.</p>
+      </article>
+    </div>
+
+    <figure class="figure reveal">
+      <div class="figure__head">
+        <div class="figure__title"><span class="fig-n">شكل 1</span> خريطة التسلسل الهيكلي</div>
+        <span class="figure__note">من الأوسع إلى الأضيق</span>
+      </div>
+      <svg viewBox="0 0 880 430" role="img" aria-label="مخطط متداخل يوضح أن التعلم الآلي جزء من الذكاء الاصطناعي، والتعلم العميق جزء من التعلم الآلي، وأن معظم الذكاء التوليدي مبني على التعلم العميق"><rect x="16" y="16" width="848" height="398" rx="20" fill="#F6F8FE" stroke="#2F4BD8" stroke-width="1.8"/><rect x="76" y="86" width="728" height="278" rx="16" fill="#EFFAF8" stroke="#0E9488" stroke-width="1.8"/><rect x="136" y="156" width="608" height="168" rx="14" fill="#F8F3FE" stroke="#7C3AED" stroke-width="1.8"/><rect x="206" y="216" width="468" height="78" rx="11" fill="#FEF8EE" stroke="#B45309" stroke-width="1.8" stroke-dasharray="7 5"/><text x="846" y="52" text-anchor="start" font-family="system-ui, -apple-system, Segoe UI, Noto Sans Arabic, Noto Kufi Arabic, Tahoma, sans-serif" font-size="21" font-weight="800" fill="#2F4BD8" direction="rtl">الذكاء الاصطناعي</text><text x="846" y="72" text-anchor="start" font-family="system-ui, -apple-system, Segoe UI, Noto Sans Arabic, Noto Kufi Arabic, Tahoma, sans-serif" font-size="12.5" font-weight="600" fill="#5B6478" direction="rtl">AI — المجال الواسع: كل ما نجعله «يبدو ذكياً»</text><text x="786" y="120" text-anchor="start" font-family="system-ui, -apple-system, Segoe UI, Noto Sans Arabic, Noto Kufi Arabic, Tahoma, sans-serif" font-size="18" font-weight="800" fill="#0E9488" direction="rtl">التعلم الآلي</text><text x="786" y="140" text-anchor="start" font-family="system-ui, -apple-system, Segoe UI, Noto Sans Arabic, Noto Kufi Arabic, Tahoma, sans-serif" font-size="12" font-weight="600" fill="#5B6478" direction="rtl">ML — الأنظمة التي تتعلم من البيانات بدل قواعد مكتوبة</text><text x="726" y="188" text-anchor="start" font-family="system-ui, -apple-system, Segoe UI, Noto Sans Arabic, Noto Kufi Arabic, Tahoma, sans-serif" font-size="16" font-weight="800" fill="#7C3AED" direction="rtl">التعلم العميق</text><text x="726" y="206" text-anchor="start" font-family="system-ui, -apple-system, Segoe UI, Noto Sans Arabic, Noto Kufi Arabic, Tahoma, sans-serif" font-size="11.5" font-weight="600" fill="#5B6478" direction="rtl">DL — شبكات عصبية متعددة الطبقات</text><text x="656" y="248" text-anchor="start" font-family="system-ui, -apple-system, Segoe UI, Noto Sans Arabic, Noto Kufi Arabic, Tahoma, sans-serif" font-size="15" font-weight="800" fill="#B45309" direction="rtl">الذكاء التوليدي</text><text x="656" y="268" text-anchor="start" font-family="system-ui, -apple-system, Segoe UI, Noto Sans Arabic, Noto Kufi Arabic, Tahoma, sans-serif" font-size="11.5" font-weight="600" fill="#5B6478" direction="rtl">GenAI — يولّد نصاً أو صورة أو كوداً جديداً</text></svg>
+      <figcaption>
+        كل ما هو تعلم آلي هو ذكاء اصطناعي، وليس العكس؛ وكل ما هو تعلم عميق هو تعلم آلي، وليس العكس.
+        أما الذكاء التوليدي فرسمناه داخل التعلم العميق بحدود متقطعة، لأن معظم أنظمته اليوم — ومنها
+        النماذج اللغوية الكبيرة — مبنية على شبكات عصبية عميقة، دون أن يكون ذلك شرطاً رياضياً في كل
+        نظام توليدي. هذا التسلسل هو خيط الموقع كله: كل صفحة تقف على مستوى، وتربطه بما قبله.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">المحور الثاني</span>
+      <h2><span class="num">2</span> خريطة الموقع: خمس صفحات، سؤال واحد</h2>
+      <p>كل صفحة تبدأ بسؤالها الفرعي، وتذكر صاحبها، وتنتهي بخلاصة قصيرة تعود إلى السؤال الرئيس.</p>
+    </div>
+    <div class="grid grid-2">
+      <a class="card card--ai card--link reveal" href="ai.html">
+        <span class="card__tag">السؤال الأول — وضّح</span>
+        <h3>الذكاء الاصطناعي والبرمجة التقليدية</h3>
+        <p>كيف يحل المبرمج تصنيف البريد المزعج بقواعد يكتبها صراحةً؟ وما مهامه في كل خطوة؟ مع مخطط
+        للخطوات وفلتر تجريبي يعمل أمامك.</p>
+        <span class="more">صفحة نضال هشام عبدالرحيم <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg></span>
+      </a>
+      <a class="card card--ml card--link reveal" href="ml.html">
+        <span class="card__tag">السؤال الثاني — اشرح</span>
+        <h3>التعلم الآلي والتعلم العميق</h3>
+        <p>ما الفرق بين التعلم بإشراف وبدون إشراف؟ وكيف يدرّب المبرمج نموذجاً بأربع مراحل؟ وأثر جودة
+        البيانات المسمّاة، مع شبكة عصبية تفاعلية.</p>
+        <span class="more">صفحة محمد عبدالمجيد محمد عبد المجيد <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg></span>
+      </a>
+      <a class="card card--cmp card--link reveal" href="compare.html">
+        <span class="card__tag">السؤال الثالث — قارن</span>
+        <h3>مقارنة النهجين في خمسة معايير</h3>
+        <p>المهام، ونوع المدخلات، والجهد، والدقة، وقابلية التفسير: جدول مقارنة كامل ومخطط يوضح
+        أين يتقدّم كل نهج.</p>
+        <span class="more">صفحة معاذ وائل فؤاد <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg></span>
+      </a>
+      <a class="card card--gen card--link reveal" href="genai.html">
+        <span class="card__tag">السؤال الرابع — قيّم</span>
+        <h3>الذكاء التوليدي وهلوسة النماذج</h3>
+        <p>إلى أي مدى يتغيّر دور المبرمج اليوم؟ ولماذا تهلوس النماذج؟ وكيف نتحقق من مخرجاتها؟
+        ثم خلاصة المشروع كله.</p>
+        <span class="more">صفحة عمر تامر امام <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">المحور الثالث</span>
+      <h2><span class="num">3</span> توزيع العمل بين أعضاء الفريق</h2>
+      <p>أربعة طلاب، أربعة أسئلة فرعية، وكل طالب مسؤول عن صفحته من أول سطر إلى آخر، مع مراجعة جماعية
+        للمصطلحات والأسلوب حتى يخرج الموقع بصوت واحد.</p>
+    </div>
+    <div class="table-wrap reveal">
+      <table>
+        <thead>
+          <tr><th>الطالب</th><th>السؤال</th><th>الصفحة</th><th>ما يجيب عنه</th><th>المخطط أو الأداة</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>نضال هشام عبدالرحيم</th>
+            <td><span class="tag tag--ai">الأول — وضّح</span></td>
+            <td><a href="ai.html">الذكاء الاصطناعي</a></td>
+            <td>مفهوم AI، وكيف يحل المبرمج تصنيف البريد المزعج بقواعد صريحة، ومهامه في ذلك</td>
+            <td>مخطط خطوات النهج التقليدي + فلتر قواعد تفاعلي</td>
+          </tr>
+          <tr>
+            <th>محمد عبدالمجيد محمد عبد المجيد</th>
+            <td><span class="tag tag--ml">الثاني — اشرح</span></td>
+            <td><a href="ml.html">التعلم الآلي</a></td>
+            <td>ML، والتعلم بإشراف وبدون إشراف، ومراحل التدريب، وأثر جودة البيانات، ثم DL والشبكات العصبية</td>
+            <td>مخطط مراحل التدريب + شبكة عصبية تفاعلية</td>
+          </tr>
+          <tr>
+            <th>معاذ وائل فؤاد</th>
+            <td><span class="tag tag--dl">الثالث — قارن</span></td>
+            <td><a href="compare.html">المقارنة</a></td>
+            <td>مقارنة دور المبرمج في النهجين وفق خمسة معايير</td>
+            <td>جدول مقارنة + مخطط تقدير نوعي</td>
+          </tr>
+          <tr>
+            <th>عمر تامر امام</th>
+            <td><span class="tag tag--gen">الرابع — قيّم</span></td>
+            <td><a href="genai.html">الذكاء التوليدي</a></td>
+            <td>GenAI وتغيّر دور المبرمج، ومشكلة الهلوسة وطرق التحقق، والخلاصة النهائية</td>
+            <td>حلقة التحقق + قائمة تحقق تفاعلية</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout callout--key reveal" style="margin-top:24px">
+      <h4>ملاحظة تنظيمية</h4>
+      <p>مهمة التعلم العميق في إطار المشروع المدرسي دُمجت داخل صفحة السؤال الثاني، لأن التعلم العميق
+      امتداد مباشر للتعلم الآلي وكلاهما يتعلم من البيانات. وبذلك تبقى المقارنة في الصفحة الثالثة بين
+      <strong>نهجين</strong> لا ثلاثة، وهي مقارنة أدق وأسهل في الدفاع عنها أمام اللجنة.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">المحور الرابع</span>
+        <h2><span class="num">4</span> كيف عملنا، وما الذي نعتمد عليه</h2>
+      </div>
+      <p class="reveal">بدأنا من درس «كيف يعمل الذكاء الاصطناعي» في المنهج، ثم كتبنا تعريفاً قصيراً لكل
+      مستوى وحاولنا أن ننقده: هل ينطبق على المثال الذي اخترناه؟ بعدها بنينا نموذجاً صغيراً للفلتر التقليدي
+      وجرّبناه على رسائل مكتوبة بأيدينا، ورسمنا مسار تدريب النموذج خطوة بخطوة. كل مخطط في الموقع من
+      رسمنا، وكل مثال فيه من إعدادنا.</p>
+
+      <div class="callout callout--ok reveal">
+        <h4>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>
+          قاعدتنا في الأرقام
+        </h4>
+        <p>لا نضع في الموقع أي رقم إحصائي لم نجده في مصدر يمكن التحقق منه. وإذا استخدمنا رقماً، ذكرنا
+        مصدره بجانبه. أما التقديرات النوعية (منخفض / متوسط / مرتفع) فقد صرّحنا بأنها تقدير اجتهادي مبني
+        على تحليل الصفحات السابقة، وليست قياساً.</p>
+      </div>
+
+      <h3 style="font-size:18px;margin:30px 0 12px">المصادر</h3>
+      <ol class="reveal" style="font-size:15px;color:#5B6478">
+        <li>إطار المشروعات البحثية والتعلم القائم على المشروعات (PBL)، مادة البرمجة والذكاء الاصطناعي،
+        الصف الثاني بكالوريا، 2026/2027 — المشروع الثالث: التسلسل الهيكلي لتقنيات الذكاء الاصطناعي.</li>
+        <li>درس 1-2: كيف يعمل الذكاء الاصطناعي (المفاهيم المترابطة، التعلم الآلي والعميق والتوليدي،
+        الشبكات العصبية، الهلوسة) — منهج مادة البرمجة.</li>
+        <li>Paul Graham, <em>A Plan for Spam</em>, 2002 —
+        <a href="https://www.paulgraham.com/spam.html" target="_blank" rel="noopener">paulgraham.com/spam.html</a>
+        (مصدر أرقام المقارنة في الصفحة الثالثة).</li>
+        <li>Vaswani et al., <em>Attention Is All You Need</em>, 2017 —
+        <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">arxiv.org/abs/1706.03762</a>
+        (البنية التي تقوم عليها النماذج اللغوية الكبيرة).</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <span class="brand__mark"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.1"/><circle cx="5" cy="18" r="2.1"/><circle cx="19" cy="18" r="2.1"/><path d="M12 7.1 6.1 15.9M12 7.1l5.9 8.8M7.1 18h9.8"/></svg></span>
+          <span>
+            <strong>فريق Shark Tanks</strong>
+            <span>مشروع مادة البرمجة — البحث الثالث</span>
+          </span>
+        </div>
+        <p>التسلسل الهيكلي لتقنيات الذكاء الاصطناعي: من القواعد المكتوبة صراحةً إلى النموذج الذي يتعلم من البيانات، ثم إلى الذكاء الاصطناعي التوليدي.</p>
+      </div>
+      <div>
+        <h4>بيانات المشروع</h4>
+        <ul class="footer-list">
+          <li><b>المدرسة</b><span>الشهيد رامي هلال المتميزة لغات</span></li>
+          <li><b>الصف</b><span>الثاني الثانوي 2-B</span></li>
+          <li><b>العام الدراسي</b><span>2026 - 2027</span></li>
+          <li><b>المادة</b><span>البرمجة</span></li>
+        </ul>
+      </div>
+      <div>
+        <h4>صفحات الموقع</h4>
+        <ul class="footer-list"><li><a href="index.html">الرئيسية</a></li><li><a href="ai.html">الذكاء الاصطناعي</a></li><li><a href="ml.html">التعلم الآلي</a></li><li><a href="compare.html">المقارنة</a></li><li><a href="genai.html">الذكاء التوليدي</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 - 2027 — فريق Shark Tanks — الشهيد رامي هلال المتميزة لغات</span>
+      <span>موقع تعليمي من إعداد الطلاب، يعمل دون اتصال بالإنترنت.</span>
+    </div>
+  </div>
+</footer>
+<script>
+/* ============================================================
+   Shark Tanks — سلوك الموقع المشترك
+   يعمل بلا أي مكتبات خارجية، وبلا إنترنت.
+   ============================================================ */
+(function () {
+  'use strict';
+
+  /* ---------- 1) قائمة الجوال ---------- */
+  var toggle = document.querySelector('.nav-toggle');
+  var nav = document.getElementById('site-nav');
+  if (toggle && nav) {
+    toggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') { nav.classList.remove('open'); }
+    });
+  }
+
+  /* ---------- 2) ظهور العناصر عند التمرير ---------- */
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && reveals.length) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ---------- 3) الفلتر التقليدي (صفحة السؤال الأول) ---------- */
+  var demo = document.getElementById('ruleDemo');
+  if (demo) {
+    var textEl = document.getElementById('demoText');
+    var knownEl = document.getElementById('demoKnown');
+    var outEl = document.getElementById('demoOut');
+    var buttons = demo.querySelectorAll('[data-sample]');
+
+    var SPAM_WORDS = [
+      'جائزة', 'اربح', 'اربحت', 'مجانا', 'مجاناً', 'عرض خاص', 'عروض', 'اضغط هنا',
+      'حسابك موقوف', 'تم ايقاف حسابك', 'تم إيقاف حسابك', 'كلمة المرور', 'بياناتك',
+      'ربح سريع', 'استثمار مضمون', 'تحويل بنكي', 'viagra', 'casino', 'lottery',
+      'prize', 'winner', 'free', 'click here', 'urgent', 'bitcoin'
+    ];
+    var URGENT_WORDS = ['عاجل', 'الان', 'الآن', 'خلال 24 ساعة', 'اخر فرصة', 'آخر فرصة', 'فورا', 'فوراً', 'تأكيد فوري'];
+
+    function norm(s) { return (s || '').toLowerCase().replace(/[\u064B-\u0652\u0670\u06D6-\u06ED]/g, ''); }
+
+    function findWords(text, words) {
+      var hits = [];
+      words.forEach(function (w) { if (text.indexOf(norm(w)) !== -1) { hits.push(w); } });
+      return hits;
+    }
+
+    // كتابة مموّهة: حرف لاتيني يليه رقم داخل الكلمة، أو تكرار حرف 3 مرات
+    function isObfuscated(raw) {
+      var latin = raw.match(/[a-zA-Z0-9]+/g) || [];
+      for (var i = 0; i < latin.length; i++) {
+        if (/[a-zA-Z]/.test(latin[i]) && /[0-9]/.test(latin[i]) && latin[i].length > 3) { return latin[i]; }
+      }
+      if (/(.)\1\1/.test(raw)) { return 'تكرار حروف'; }
+      return null;
+    }
+
+    function runDemo() {
+      var raw = textEl.value || '';
+      var text = norm(raw);
+      var hasLink = /(https?:\/\/|www\.|\.com|\.net|\.link|\.xyz)/i.test(raw);
+      var known = knownEl.checked;
+
+      var spamHits = findWords(text, SPAM_WORDS);
+      var urgentHits = findWords(text, URGENT_WORDS);
+      var obf = isObfuscated(raw);
+      var shout = /[!]{2,}|[A-Z]{4,}/.test(raw);
+
+      var rules = [
+        { name: 'كلمات مفتاحية مشبوهة في النص', pts: spamHits.length ? 12 : 0, hit: spamHits.length > 0, why: spamHits.length ? spamHits.slice(0, 4).join('، ') : 'لا كلمات من القائمة' },
+        { name: 'المرسل ليس في جهات الاتصال', pts: known ? 0 : 8, hit: !known, why: known ? 'المرسل معروف' : 'مرسل مجهول' },
+        { name: 'وجود رابط خارجي', pts: hasLink ? 6 : 0, hit: hasLink, why: hasLink ? 'النص يحتوي رابطاً' : 'لا روابط' },
+        { name: 'كلمات إلحاح وضغط نفسي', pts: urgentHits.length ? 5 : 0, hit: urgentHits.length > 0, why: urgentHits.length ? urgentHits.slice(0, 3).join('، ') : 'لا كلمات إلحاح' },
+        { name: 'كتابة مموّهة لتفادي الفلتر', pts: obf ? 6 : 0, hit: !!obf, why: obf ? String(obf) : 'لا تشويه' },
+        { name: 'حروف كبيرة أو علامات تعجب متكررة', pts: shout ? 4 : 0, hit: shout, why: shout ? 'نبرة صاخبة' : 'نبرة عادية' }
+      ];
+
+      var score = rules.reduce(function (s, r) { return s + r.pts; }, 0);
+      var verdict = score >= 15;
+
+      var html = '<div class="result__verdict ' + (verdict ? 'spam' : 'ok') + '">' +
+        (verdict ? 'النتيجة: يُصنَّف «مزعج»' : 'النتيجة: يُصنَّف «عادي»') +
+        ' <span style="font-weight:700;opacity:.75">— مجموع النقاط ' + score + ' من 41' + '</span></div>';
+      html += '<ul class="rulelist">';
+      rules.forEach(function (r) {
+        html += '<li class="' + (r.hit ? '' : 'miss') + '">' +
+          '<span class="' + (r.hit ? 'hit' : '') + '">' + r.name + ' <span style="color:#8E99B4;font-weight:600">— ' + r.why + '</span></span>' +
+          '<span class="pts">' + (r.hit ? '+' + r.pts : '0') + '</span></li>';
+      });
+      html += '</ul>';
+      html += '<p style="font-size:13.5px;color:#5B6478;margin:14px 0 0">' +
+        'الحد الفاصل في هذا المثال: <strong>' + 15 + ' نقطة</strong>. لاحظ أن هذه الأرقام من صنعنا لتنظيم القواعد فقط، وليست قياساً علمياً. ' +
+        'وأن أي تغيير في القواعد أو في الحد الفاصل يغيّر النتيجة: هذه هي هشاشة البرمجة التقليدية.</p>';
+
+      outEl.innerHTML = html;
+      outEl.hidden = false;
+    }
+
+    if (textEl && knownEl && outEl) {
+      var samples = {
+        classic: 'عرض خاص!! اربح جائزة كبرى الآن، اضغط هنا http://prize-now.example لتحصل على المبلغ',
+        phish: 'عاجل: تم إيقاف حسابك، أكد بياناتك وكلمة المرور خلال 24 ساعة من خلال هذا الرابط',
+        obf: 'اربح 1000 دولار الآن، v1agra و c4sino بأسعار مذهلة، www.cheap-p1lls.example',
+        legit: 'مرحباً أحمد، هذه فاتورة الكهرباء لشهر نوفمبر بمبلغ 240 جنيهاً، يمكنك مراجعتها من تطبيق الشركة.'
+      };
+      buttons.forEach(function (b) {
+        b.addEventListener('click', function () {
+          buttons.forEach(function (x) { x.classList.remove('is-on'); });
+          b.classList.add('is-on');
+          textEl.value = samples[b.getAttribute('data-sample')] || '';
+          knownEl.checked = b.getAttribute('data-sample') === 'legit';
+          runDemo();
+        });
+      });
+      document.getElementById('demoRun').addEventListener('click', runDemo);
+      textEl.value = samples.classic;
+      knownEl.checked = false;
+      runDemo();
+    }
+  }
+
+  /* ---------- 4) شبكة عصبية تفاعلية (صفحة السؤال الثاني) ---------- */
+  var nnSvg = document.getElementById('nnSvg');
+  if (nnSvg) {
+    var slider = document.getElementById('layerSlider');
+    var label = document.getElementById('layerCount');
+    var NS = 'http://www.w3.org/2000/svg';
+
+    function el(name, attrs) {
+      var n = document.createElementNS(NS, name);
+      for (var k in attrs) { if (Object.prototype.hasOwnProperty.call(attrs, k)) { n.setAttribute(k, attrs[k]); } }
+      return n;
+    }
+
+    function drawNetwork(hiddenCount) {
+      var W = 760, H = 400;
+      nnSvg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      while (nnSvg.firstChild) { nnSvg.removeChild(nnSvg.firstChild); }
+
+      var inputCount = 5, outCount = 2, hiddenNodes = 4;
+      var layers = [inputCount];
+      for (var i = 0; i < hiddenCount; i++) { layers.push(hiddenNodes); }
+      layers.push(outCount);
+
+      var padR = 96, padL = 96;
+      var usable = W - padR - padL;
+      var gap = hiddenCount + 1 > 1 ? usable / (layers.length - 1) : 0;
+
+      var coords = layers.map(function (count, li) {
+        var x = W - padR - li * gap;
+        var spacing = Math.min(56, (H - 130) / Math.max(count - 1, 1));
+        var total = (count - 1) * spacing;
+        var y0 = H / 2 - total / 2 + 4;
+        var arr = [];
+        for (var k = 0; k < count; k++) { arr.push({ x: x, y: y0 + k * spacing }); }
+        return arr;
+      });
+
+      // الوصلات
+      var gLines = el('g', { stroke: '#D7DCEA', 'stroke-width': '1.1' });
+      for (var a = 0; a < coords.length - 1; a++) {
+        coords[a].forEach(function (p1) {
+          coords[a + 1].forEach(function (p2) {
+            gLines.appendChild(el('line', { x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y }));
+          });
+        });
+      }
+      nnSvg.appendChild(gLines);
+
+      // العقد
+      var colors = ['#2F4BD8', '#0E9488', '#7C3AED', '#7C3AED', '#7C3AED', '#B45309'];
+      coords.forEach(function (layer, li) {
+        var isIn = li === 0, isOut = li === coords.length - 1;
+        var fill = isIn ? colors[0] : isOut ? colors[5] : '#7C3AED';
+        layer.forEach(function (p) {
+          nnSvg.appendChild(el('circle', {
+            cx: p.x, cy: p.y, r: isIn || isOut ? 17 : 15,
+            fill: '#fff', stroke: fill, 'stroke-width': '2.5'
+          }));
+          nnSvg.appendChild(el('circle', { cx: p.x, cy: p.y, r: 7, fill: fill, opacity: '.9' }));
+        });
+      });
+
+      // تسميات الأطراف
+      function svgText(x, y, txt, size, weight, fill, anchor, cls) {
+        var t = el('text', {
+          x: x, y: y, 'text-anchor': anchor || 'middle',
+          'font-size': size, 'font-weight': weight, fill: fill,
+          'font-family': 'system-ui, "Segoe UI", "Noto Sans Arabic", Tahoma, sans-serif'
+        });
+        if (cls) { t.setAttribute('class', cls); }
+        if (cls === 'svg-ar') { t.setAttribute('direction', 'rtl'); }
+        t.textContent = txt;
+        return t;
+      }
+
+      nnSvg.appendChild(svgText(W - 78, 26, 'المدخلات', 15, '800', '#2F4BD8', 'middle', 'svg-ar'));
+      nnSvg.appendChild(svgText(W - 78, 46, 'خصائص الرسالة', 12, '600', '#7C869C', 'middle', 'svg-ar'));
+      nnSvg.appendChild(svgText(78, 26, 'المخرجات', 15, '800', '#B45309', 'middle', 'svg-ar'));
+      nnSvg.appendChild(svgText(78, 46, 'مزعج / عادي', 12, '600', '#7C869C', 'middle', 'svg-ar'));
+
+      nnSvg.appendChild(svgText(W / 2, H - 6, 'الطبقات المخفية: ' + hiddenCount + ' — عددها وعدد عقدها قرارات يتخذها المبرمج', 12.5, '700', '#5B6478', 'middle', 'svg-ar'));
+
+      // عناوين الطبقات
+      coords.forEach(function (layer, li) {
+        var t;
+        if (li === 0) { t = 'طبقة المدخلات'; }
+        else if (li === coords.length - 1) { t = 'طبقة المخرجات'; }
+        else { t = 'مخفية ' + li; }
+        nnSvg.appendChild(svgText(layer[0].x, 352, t, 11.5, '700', '#8E99B4', 'middle', 'svg-ar'));
+      });
+    }
+
+    if (slider) {
+      var redraw = function () {
+        var n = parseInt(slider.value, 10) || 2;
+        if (label) { label.textContent = n; }
+        drawNetwork(n);
+      };
+      slider.addEventListener('input', redraw);
+      redraw();
+    } else {
+      drawNetwork(2);
+    }
+  }
+
+  /* ---------- 5) قائمة التحقق (صفحة السؤال الرابع) ---------- */
+  var checks = document.getElementById('verifyChecks');
+  if (checks) {
+    var bar = document.getElementById('verifyBar');
+    var countEl = document.getElementById('verifyCount');
+    var items = checks.querySelectorAll('input[type=checkbox]');
+    var update = function () {
+      var done = 0;
+      items.forEach(function (i) { if (i.checked) { done++; } });
+      var pct = items.length ? Math.round((done / items.length) * 100) : 0;
+      if (bar) { bar.style.width = pct + '%'; }
+      if (countEl) { countEl.textContent = done + ' من ' + items.length; }
+    };
+    items.forEach(function (i) { i.addEventListener('change', update); });
+    update();
+  }
+})();
+
+</script>
+</body>
+</html>
